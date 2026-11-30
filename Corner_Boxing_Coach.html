@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Corner — Boxing Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#101114;--panel:#1a1c21;--panel2:#22252c;--text:#f4f4f2;--muted:#a6a8ad;--red:#ff4b35;--line:#30333b;--lime:#c9f36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#29201f 0,#101114 38%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 20px 16px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:.22em;font-weight:900}.brand span{color:var(--red)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 11px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+main{max-width:680px;margin:auto;padding:8px 16px 110px}.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.2em}.hero{padding:20px 4px 22px}.hero h1{font-size:clamp(34px,9vw,54px);line-height:.98;margin:10px 0 12px;letter-spacing:-.055em;text-transform:uppercase}.hero p{color:var(--muted);margin:0;line-height:1.5}.card{background:linear-gradient(145deg,#202229,#17191e);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0003}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.label{font-size:11px;color:var(--muted);letter-spacing:.13em;font-weight:800}.count{font-size:35px;font-weight:900;letter-spacing:-.05em}.count small{font-size:14px;color:var(--muted);letter-spacing:0}.progress{height:8px;border-radius:9px;background:#343740;margin:14px 0 8px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff8b52);border-radius:9px;transition:width .35s}.days{display:flex;gap:8px;margin-top:14px}.day{flex:1;height:38px;border-radius:11px;background:#292c33;display:grid;place-items:center;color:#777b84;font-size:12px;font-weight:800}.day.done{background:#3a302c;color:#ff9b83;border:1px solid #8e4b3d}.btn{border:0;border-radius:13px;padding:15px 17px;background:var(--red);color:white;font-weight:900;font-size:14px;letter-spacing:.04em;width:100%;cursor:pointer}.btn.secondary{background:#292c33;border:1px solid var(--line);color:var(--text)}.btn:active{transform:scale(.985)}.section-title{font-size:19px;font-weight:900;margin:26px 4px 8px;letter-spacing:-.03em}.tile{display:flex;gap:13px;align-items:center}.icon{width:44px;height:44px;border-radius:13px;background:#332521;display:grid;place-items:center;font-size:21px}.tile h3{margin:0 0 4px;font-size:15px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}.tag{font-size:10px;color:var(--lime);font-weight:900;letter-spacing:.12em}.chat{background:#14161a;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;min-height:76px;color:#d9dadd;line-height:1.5;font-size:14px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.actions button{font-size:12px;padding:13px 8px}.nav{position:fixed;bottom:0;left:0;right:0;background:#111216ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:42px;padding:13px 10px calc(13px + env(safe-area-inset-bottom));color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em}.nav b{color:var(--red)}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 4px}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.modalbox{max-width:440px;width:100%;background:#1b1d23;border:1px solid var(--line);border-radius:20px;padding:22px}.modalbox h2{margin:0 0 8px}.modalbox p{color:var(--muted);line-height:1.5;font-size:13px}.modalbox button{margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="brand">CORNER<span> / </span>BOXING</div><div class="pill">YOUR TRAINING SPACE</div></header>
+<main>
+ <section class="hero"><div class="eyebrow">SHOW UP. PUT IN WORK.</div><h1>Earn your<br>next round.</h1><p>Check in whenever you're ready. Your goal: five training days each week — no fixed appointment.</p></section>
+ <section class="card">
+  <div class="row"><div><div class="label">THIS WEEK</div><div class="count" id="count">0<small> / 5 DAYS</small></div></div><div class="tag">CONSISTENCY WINS</div></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="row"><span class="label">WEEKLY CHECK-INS</span><span class="label" id="remaining">5 TO GO</span></div>
+  <div class="days" id="days"><div class="day">M</div><div class="day">T</div><div class="day">W</div><div class="day">T</div><div class="day">F</div><div class="day">S</div><div class="day">S</div></div>
+ </section>
+ <button class="btn" id="checkin">CHECK IN FOR TODAY →</button>
+ <div class="section-title">YOUR NEXT SESSION</div>
+ <section class="card tile"><div class="icon">🥊</div><div><div class="tag">FOUNDATION · 20 MIN</div><h3>Boxing fundamentals</h3><p>Warm-up, stance, guard, controlled shadowboxing, and cooldown.</p></div></section>
+ <div class="section-title">COACH'S CORNER</div>
+ <section class="card"><div class="label">QUICK COACHING NOTE</div><div class="chat" id="coach">Start easy: build a balanced stance, keep your hands up, and move smoothly. Quality matters more than speed. Stop if you feel pain, dizziness, or unusual shortness of breath.</div><div class="actions"><button class="btn secondary" id="tip">GIVE ME A TIP</button><button class="btn secondary" id="reset">RESET WEEK</button></div></section>
+ <div class="section-title">KEEP YOUR ROUTINE</div>
+ <section class="card"><div class="row"><div><h3 style="margin:0 0 5px">Training reminders</h3><p style="margin:0;color:var(--muted);font-size:12px">Optional nudge to check in. You choose when to train.</p></div><div class="icon">🔔</div></div><button class="btn secondary" id="notify" style="margin-top:15px">ENABLE REMINDERS</button><p class="note" id="notifymsg">Browser notifications require permission and a secure hosted website. This downloaded preview cannot send reminders while closed.</p></section>
+ <p class="note">This is an early, on-device prototype. Check-ins are saved in this browser. The AI coach connection, account sync, and reliable scheduled notifications still need a secure hosted backend. Training guidance is general, not a substitute for an in-person boxing coach.</p>
+</main>
+<nav class="nav"><b>HOME</b><span>TRAIN</span><span>PROGRESS</span><span>PROFILE</span></nav>
+<div class="modal" id="modal"><div class="modalbox"><h2>Check-in complete.</h2><p id="modaltext">You showed up today. Keep the session controlled and focus on clean technique.</p><button class="btn" id="close">LET'S GO</button></div></div>
+<script>
+const key='corner-checkins-v1';
+const today=()=>{let d=new Date();let day=(d.getDay()+6)%7;let monday=new Date(d);monday.setDate(d.getDate()-day);monday.setHours(0,0,0,0);return monday.toISOString().slice(0,10)};
+let state=JSON.parse(localStorage.getItem(key)||'{}');
+if(state.week!==today()){state={week:today(),days:[]};save()}
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function render(){let n=state.days.length;document.getElementById('count').innerHTML=n+'<small> / 5 DAYS</small>';document.getElementById('bar').style.width=Math.min(100,n/5*100)+'%';document.getElementById('remaining').textContent=Math.max(0,5-n)+' TO GO';document.querySelectorAll('.day').forEach((el,i)=>el.classList.toggle('done',state.days.includes(i)))}
+document.getElementById('checkin').onclick=()=>{let d=(new Date().getDay()+6)%7;if(!state.days.includes(d)){state.days.push(d);save()}document.getElementById('modaltext').textContent=state.days.length>=5?'Five check-ins reached this week. Take recovery seriously and keep your next session sensible.':'Today is logged. Your next step: warm up, practice controlled fundamentals, and cool down.';document.getElementById('modal').classList.add('open')};
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
+const tips=['Keep your stance balanced: feet comfortable-width apart, knees soft, and chin gently tucked.','Practice slowly before adding speed. Smooth, controlled movement builds better habits.','Keep your shoulders relaxed and breathe steadily. Take breaks when you need them.','Shadowbox in a clear space, stay light on your feet, and avoid throwing punches at hard surfaces.'];
+document.getElementById('tip').onclick=()=>document.getElementById('coach').textContent=tips[Math.floor(Math.random()*tips.length)];
+document.getElementById('reset').onclick=()=>{if(confirm('Clear this week’s check-ins?')){state.days=[];save()}};
+document.getElementById('notify').onclick=async()=>{let el=document.getElementById('notifymsg');if(!('Notification'in window)){el.textContent='Notifications are not supported by this browser.';return}let p=await Notification.requestPermission();el.textContent=p==='granted'?'Permission enabled. A hosted version can schedule reminders; this preview cannot send them while closed.':'Notifications were not enabled.';if(p==='granted')new Notification('Corner Boxing',{body:'Your training space is ready when you are.'})};
+render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
