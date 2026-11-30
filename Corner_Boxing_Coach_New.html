@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Corner — Boxing Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#101114;--panel:#1a1c21;--panel2:#22252c;--text:#f4f4f2;--muted:#a6a8ad;--red:#ff4b35;--line:#30333b;--lime:#c9f36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#29201f 0,#101114 38%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px 20px 16px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:13px;letter-spacing:.22em;font-weight:900}.brand span{color:var(--red)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 11px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+main{max-width:680px;margin:auto;padding:8px 16px 110px}.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.2em}.hero{padding:20px 4px 22px}.hero h1{font-size:clamp(34px,9vw,54px);line-height:.98;margin:10px 0 12px;letter-spacing:-.055em;text-transform:uppercase}.hero p{color:var(--muted);margin:0;line-height:1.5}.card{background:linear-gradient(145deg,#202229,#17191e);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0003}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.label{font-size:11px;color:var(--muted);letter-spacing:.13em;font-weight:800}.count{font-size:35px;font-weight:900;letter-spacing:-.05em}.count small{font-size:14px;color:var(--muted);letter-spacing:0}.progress{height:8px;border-radius:9px;background:#343740;margin:14px 0 8px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff8b52);border-radius:9px;transition:width .35s}.days{display:flex;gap:8px;margin-top:14px}.day{flex:1;height:38px;border-radius:11px;background:#292c33;display:grid;place-items:center;color:#777b84;font-size:12px;font-weight:800}.day.done{background:#3a302c;color:#ff9b83;border:1px solid #8e4b3d}.btn{border:0;border-radius:13px;padding:15px 17px;background:var(--red);color:white;font-weight:900;font-size:14px;letter-spacing:.04em;width:100%;cursor:pointer}.btn.secondary{background:#292c33;border:1px solid var(--line);color:var(--text)}.btn:active{transform:scale(.985)}.section-title{font-size:19px;font-weight:900;margin:26px 4px 8px;letter-spacing:-.03em}.tile{display:flex;gap:13px;align-items:center}.icon{width:44px;height:44px;border-radius:13px;background:#332521;display:grid;place-items:center;font-size:21px}.tile h3{margin:0 0 4px;font-size:15px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}.tag{font-size:10px;color:var(--lime);font-weight:900;letter-spacing:.12em}.chat{background:#14161a;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;min-height:76px;color:#d9dadd;line-height:1.5;font-size:14px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.actions button{font-size:12px;padding:13px 8px}.nav{position:fixed;bottom:0;left:0;right:0;background:#111216ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:42px;padding:13px 10px calc(13px + env(safe-area-inset-bottom));color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em}.nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:10px;font-weight:800;letter-spacing:.1em;padding:0;cursor:pointer}.nav button.active{color:var(--red)}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 4px}.workout-item{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#202229,#17191e);border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}.workout-item input{width:23px;height:23px;accent-color:var(--red)}.workout-item.done .workout-name{text-decoration:line-through;color:var(--muted)}.workout-name{flex:1;overflow-wrap:anywhere;font-weight:750}.remove-workout{background:#292c33;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:7px 9px;font-size:11px}.calorie-row{display:flex;justify-content:space-between;gap:12px;align-items:center;background:linear-gradient(145deg,#202229,#17191e);border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0}.calorie-date{font-weight:800}.calorie-value{color:var(--lime);font-weight:900}.pullup-row{display:flex;justify-content:space-between;gap:12px;align-items:center;background:linear-gradient(145deg,#202229,#17191e);border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0}.pullup-month{font-weight:800}.pullup-reps{color:var(--lime);font-weight:900}.chart-wrap{width:100%;overflow-x:auto}.pullup-svg{display:block;width:100%;min-width:280px;height:auto}.chart-empty{color:var(--muted);font-size:13px}\n.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.modalbox{max-width:440px;width:100%;background:#1b1d23;border:1px solid var(--line);border-radius:20px;padding:22px}.modalbox h2{margin:0 0 8px}.modalbox p{color:var(--muted);line-height:1.5;font-size:13px}.modalbox button{margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="brand">CORNER<span> / </span>BOXING</div><div class="pill">YOUR TRAINING SPACE</div></header>
+<main>
+ <div id="homePage">
+ <section class="hero"><div class="eyebrow">SHOW UP. PUT IN WORK.</div><h1>Earn your<br>next round.</h1><p>Check in whenever you're ready. Your goal: five training days each week — no fixed appointment.</p></section>
+ <section class="card">
+  <div class="row"><div><div class="label">THIS WEEK</div><div class="count" id="count">0<small> / 5 DAYS</small></div></div><div class="tag">CONSISTENCY WINS</div></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="row"><span class="label">WEEKLY CHECK-INS</span><span class="label" id="remaining">5 TO GO</span></div>
+  <div class="row" style="margin-top:14px"><span class="label">ALL-TIME CHECK-INS</span><strong id="total">0</strong></div>
+  <div class="row" style="margin-top:8px"><span class="label">CURRENT STREAK</span><strong id="streak">0 DAYS</strong></div>
+  <div class="days" id="days"><div class="day">M</div><div class="day">T</div><div class="day">W</div><div class="day">T</div><div class="day">F</div><div class="day">S</div><div class="day">S</div></div>
+ </section>
+ <button class="btn" id="checkin">CHECK IN FOR TODAY →</button>
+ <div class="section-title">YOUR NEXT SESSION</div>
+ <section class="card tile"><div class="icon">🥊</div><div><div class="tag">FOUNDATION · 20 MIN</div><h3>Boxing fundamentals</h3><p>Warm-up, stance, guard, controlled shadowboxing, and cooldown.</p></div></section>
+ <div class="section-title">COACH'S CORNER</div>
+ <section class="card"><div class="label">QUICK COACHING NOTE</div><div class="chat" id="coach">Start easy: build a balanced stance, keep your hands up, and move smoothly. Quality matters more than speed. Stop if you feel pain, dizziness, or unusual shortness of breath.</div><div class="actions"><button class="btn secondary" id="tip">GIVE ME A TIP</button><button class="btn secondary" id="history">VIEW HISTORY</button></div></section>
+ <div class="section-title">KEEP YOUR ROUTINE</div>
+ <section class="card"><div class="row"><div><h3 style="margin:0 0 5px">Training reminders</h3><p style="margin:0;color:var(--muted);font-size:12px">Optional nudge to check in. You choose when to train.</p></div><div class="icon">🔔</div></div><button class="btn secondary" id="notify" style="margin-top:15px">ENABLE REMINDERS</button><p class="note" id="notifymsg">Browser notifications require permission and a secure hosted website. This downloaded preview cannot send reminders while closed.</p></section>
+ <p class="note">This is an early, on-device prototype. Your check-ins and training history are saved in this browser on this device. The AI coach connection, account sync, and reliable scheduled notifications still need a secure hosted backend. Training guidance is general, not a substitute for an in-person boxing coach.</p>
+</div>
+
+ <section id="trainPage" hidden>
+  <div class="hero"><div class="eyebrow">YOUR DAILY PLAN</div><h1>TRAIN<br>YOUR WAY.</h1><p>Add the workouts you want to do. Check each one off when you finish; checkmarks automatically reset each new day.</p></div>
+  <section class="card">
+   <div class="label">ADD A WORKOUT</div>
+   <form id="workoutForm" style="display:flex;gap:8px;margin-top:10px">
+    <input id="workoutName" type="text" maxlength="60" placeholder="Workout name..." aria-label="Workout name" required style="min-width:0;flex:1;background:#111216;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit">
+    <button class="btn" type="submit" style="width:auto;padding:13px 15px">ADD</button>
+   </form>
+  </section>
+  <div class="row" style="margin:20px 4px 8px"><div class="section-title" style="margin:0">TODAY'S WORKOUTS</div><span class="label" id="workoutCount">0 DONE</span></div>
+  <div id="workoutList"></div>
+  <p class="note">Your workout names and checkmarks are saved only in this browser on this device. The checkmarks reset each day; your workout list stays until you remove an item.</p>
+ </section>
+
+ <section id="dietPage" hidden>
+  <div class="hero"><div class="eyebrow">SIMPLE DAILY LOG</div><h1>DIET<br>TRACKER.</h1><p>Record the calories you ate for a day. You enter the number yourself; Corner won't set a target or judge the number.</p></div>
+  <section class="card">
+   <div class="label">DAILY CALORIE ENTRY</div>
+   <label for="calorieDate" class="note" style="display:block;margin:12px 0 6px">DATE</label>
+   <input id="calorieDate" type="date" style="width:100%;background:#111216;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit">
+   <label for="calorieAmount" class="note" style="display:block;margin:14px 0 6px">CALORIES YOU ATE</label>
+   <input id="calorieAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter a number" style="width:100%;background:#111216;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit">
+   <button class="btn" id="saveCalories" type="button" style="margin-top:12px">SAVE DAILY ENTRY</button>
+   <p class="note" id="calorieStatus" aria-live="polite">Choose a date and enter your number. You can update a saved day later.</p>
+  </section>
+  <div class="section-title">YOUR DAILY LOG</div>
+  <div id="calorieHistory"></div>
+  <p class="note">This is a manual record only—not a calorie goal or a recommendation to eat less. Your entries stay in this browser on this device.</p>
+ </section>
+
+ <section id="progressPage" hidden>
+  <div class="hero"><div class="eyebrow">YOUR MONTHLY RECORD</div><h1>PULL-UP<br>PROGRESS.</h1><p>Once a month, enter the most pull-ups you completed in one set with good form. Corner will plot each month so you can see your progress over time.</p></div>
+  <section class="card">
+   <div class="label">ADD YOUR MONTHLY PR</div>
+   <label for="pullupMonth" class="note" style="display:block;margin:12px 0 6px">MONTH</label>
+   <input id="pullupMonth" type="month" style="width:100%;background:#111216;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit">
+   <label for="pullupCount" class="note" style="display:block;margin:14px 0 6px">MAXIMUM PULL-UPS IN ONE SET</label>
+   <input id="pullupCount" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="Enter your number" style="width:100%;background:#111216;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit">
+   <button class="btn" id="savePullups" type="button" style="margin-top:12px">SAVE MONTH</button>
+   <p class="note" id="pullupStatus" aria-live="polite">One entry per month. If you update the number for a month, the graph will update too.</p>
+  </section>
+  <div class="section-title">YOUR PULL-UP GRAPH</div>
+  <section class="card">
+   <div id="pullupChart" role="img" aria-label="Monthly pull-up personal record graph"><p class="note">Your graph will appear after you save your first monthly entry.</p></div>
+  </section>
+  <div class="section-title">MONTHLY RECORDS</div>
+  <div id="pullupHistory"></div>
+  <p class="note">This tracks your pull-up performance only. Use consistent, controlled form and take recovery days; you don't need to test your maximum every day. Entries are saved in this browser on this device.</p>
+ </section>
+
+</main>
+<nav class="nav"><button type="button" data-page="home" class="active">HOME</button><button type="button" data-page="train">TRAIN</button><button type="button" data-page="diet">DIET</button><button type="button" data-page="progress">PROGRESS</button></nav>
+<div class="modal" id="modal"><div class="modalbox"><h2>Check-in complete.</h2><p id="modaltext">You showed up today. Keep the session controlled and focus on clean technique.</p><button class="btn" id="close">LET'S GO</button></div></div>
+<script>
+const key='corner-checkins-v2';
+const localDate=(d=new Date())=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const weekStart=()=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return localDate(d)};
+let state;
+try{state=JSON.parse(localStorage.getItem(key)||'null')}catch(e){state=null}
+if(!state||!Array.isArray(state.dates)){
+  state={dates:[]};
+  // Preserve any check-ins from the previous version for the current week.
+  try{
+    const old=JSON.parse(localStorage.getItem('corner-checkins-v1')||'{}');
+    if(Array.isArray(old.days)){
+      const monday=parseDate(weekStart());
+      old.days.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<=6){let d=new Date(monday);d.setDate(d.getDate()+i);state.dates.push(localDate(d));}});
+    }
+  }catch(e){}
+  state.dates=[...new Set(state.dates)].sort();
+  localStorage.setItem(key,JSON.stringify(state));
+}
+function save(){state.dates=[...new Set(state.dates)].sort();localStorage.setItem(key,JSON.stringify(state));render()}
+function currentWeekDates(){const monday=parseDate(weekStart());return Array.from({length:7},(_,i)=>{let d=new Date(monday);d.setDate(d.getDate()+i);return localDate(d)})}
+function currentStreak(){
+  const set=new Set(state.dates);let d=parseDate(localDate());
+  if(!set.has(localDate(d))){d.setDate(d.getDate()-1);if(!set.has(localDate(d)))return 0;}
+  let n=0;while(set.has(localDate(d))){n++;d.setDate(d.getDate()-1)}return n;
+}
+function render(){
+  const week=currentWeekDates(),n=week.filter(d=>state.dates.includes(d)).length;
+  document.getElementById('count').innerHTML=n+'<small> / 5 DAYS</small>';
+  document.getElementById('bar').style.width=Math.min(100,n/5*100)+'%';
+  document.getElementById('remaining').textContent=Math.max(0,5-n)+' TO GO';
+  document.querySelectorAll('.day').forEach((el,i)=>el.classList.toggle('done',state.dates.includes(week[i])));
+  document.getElementById('total').textContent=state.dates.length;
+  document.getElementById('streak').textContent=currentStreak()+' DAYS';
+}
+document.getElementById('checkin').onclick=()=>{
+  const today=localDate();
+  if(!state.dates.includes(today))state.dates.push(today);
+  save();
+  const n=currentWeekDates().filter(d=>state.dates.includes(d)).length;
+  document.getElementById('modaltext').textContent=n>=5?'You reached five check-ins this week. Take recovery seriously and keep your next session sensible.':'Today is logged in your on-device history. Warm up, practice controlled fundamentals, and cool down.';
+  document.getElementById('modal').classList.add('open');
+};
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
+const tips=['Keep your stance balanced: feet comfortable-width apart, knees soft, and chin gently tucked.','Practice slowly before adding speed. Smooth, controlled movement builds better habits.','Keep your shoulders relaxed and breathe steadily. Take breaks when you need them.','Shadowbox in a clear space, stay light on your feet, and avoid throwing punches at hard surfaces.'];
+document.getElementById('tip').onclick=()=>document.getElementById('coach').textContent=tips[Math.floor(Math.random()*tips.length)];
+document.getElementById('history').onclick=()=>{
+  const dates=state.dates.slice().reverse();
+  alert(dates.length?'YOUR CHECK-IN HISTORY\\n\\n'+dates.join('\\n'):'No check-ins recorded yet. Your first check-in will appear here.');
+};
+document.getElementById('notify').onclick=async()=>{let el=document.getElementById('notifymsg');if(!('Notification'in window)){el.textContent='Notifications are not supported by this browser.';return}let p=await Notification.requestPermission();el.textContent=p==='granted'?'Permission enabled. A hosted version can schedule reminders; this preview cannot send them while closed.':'Notifications were not enabled.';if(p==='granted')new Notification('Corner Boxing',{body:'Your training space is ready when you are.'})};
+
+const workoutKey='corner-daily-workouts-v1';
+let workouts=[];
+try{const saved=JSON.parse(localStorage.getItem(workoutKey)||'[]');if(Array.isArray(saved))workouts=saved.filter(w=>w&&typeof w.id==='string'&&typeof w.name==='string')}catch(e){}
+const todayKey=localDate();
+function saveWorkouts(){localStorage.setItem(workoutKey,JSON.stringify(workouts));renderWorkouts()}
+function renderWorkouts(){
+ const list=document.getElementById('workoutList');
+ list.innerHTML='';
+ const done=workouts.filter(w=>w.completedOn===localDate()).length;
+ document.getElementById('workoutCount').textContent=done+' / '+workouts.length+' DONE';
+ if(!workouts.length){list.innerHTML='<section class="card"><p style="margin:0;color:var(--muted);font-size:13px">No workouts yet. Add your first one above.</p></section>';return}
+ workouts.forEach(w=>{
+  const row=document.createElement('div');row.className='workout-item'+(w.completedOn===localDate()?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=w.completedOn===localDate();check.setAttribute('aria-label','Mark '+w.name+' complete');
+  check.addEventListener('change',()=>{w.completedOn=check.checked?localDate():'';saveWorkouts()});
+  const name=document.createElement('div');name.className='workout-name';name.textContent=w.name;
+  const remove=document.createElement('button');remove.className='remove-workout';remove.type='button';remove.textContent='REMOVE';remove.addEventListener('click',()=>{workouts=workouts.filter(x=>x.id!==w.id);saveWorkouts()});
+  row.append(check,name,remove);list.append(row);
+ });
+}
+document.getElementById('workoutForm').addEventListener('submit',e=>{
+ e.preventDefault();const input=document.getElementById('workoutName');const name=input.value.trim();if(!name)return;
+ workouts.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),name,completedOn:''});
+ input.value='';saveWorkouts();
+});
+function showPage(page){
+ const home=document.getElementById('homePage'),train=document.getElementById('trainPage'),diet=document.getElementById('dietPage'),progress=document.getElementById('progressPage');
+ home.hidden=page!=='home';train.hidden=page!=='train';diet.hidden=page!=='diet';progress.hidden=page!=='progress';
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='train')renderWorkouts();
+ if(page==='diet'){document.getElementById('calorieDate').value=localDate();loadCaloriesForDate();renderCalorieHistory();}
+ if(page==='progress'){document.getElementById('pullupMonth').value=localMonth();loadPullupForMonth();renderPullupGraph();renderPullupHistory();}
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+
+const calorieKey='corner-calorie-log-v1';
+let calorieLog={};
+try{const savedCalories=JSON.parse(localStorage.getItem(calorieKey)||'{}');if(savedCalories&&typeof savedCalories==='object'&&!Array.isArray(savedCalories))calorieLog=savedCalories}catch(e){}
+function saveCalorieLog(){localStorage.setItem(calorieKey,JSON.stringify(calorieLog));renderCalorieHistory()}
+function loadCaloriesForDate(){
+ const date=document.getElementById('calorieDate').value;
+ document.getElementById('calorieAmount').value=Object.prototype.hasOwnProperty.call(calorieLog,date)?calorieLog[date]:'';
+ document.getElementById('calorieStatus').textContent=Object.prototype.hasOwnProperty.call(calorieLog,date)?'A number is saved for this date. You can change it and save again.':'No entry saved for this date yet.';
+}
+function renderCalorieHistory(){
+ const box=document.getElementById('calorieHistory');box.innerHTML='';
+ const dates=Object.keys(calorieLog).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse();
+ if(!dates.length){box.innerHTML='<section class="card"><p style="margin:0;color:var(--muted);font-size:13px">No daily entries yet.</p></section>';return}
+ dates.forEach(date=>{
+  const row=document.createElement('div');row.className='calorie-row';
+  const d=document.createElement('span');d.className='calorie-date';d.textContent=date;
+  const value=document.createElement('span');value.className='calorie-value';value.textContent=Number(calorieLog[date]).toLocaleString()+' cal';
+  row.append(d,value);box.append(row);
+ });
+}
+document.getElementById('calorieDate').addEventListener('change',loadCaloriesForDate);
+document.getElementById('saveCalories').addEventListener('click',()=>{
+ const date=document.getElementById('calorieDate').value;
+ const field=document.getElementById('calorieAmount');
+ const value=field.value.trim();
+ const status=document.getElementById('calorieStatus');
+ if(!date){status.textContent='Choose a date first.';return}
+ if(value===''||!Number.isInteger(Number(value))||Number(value)<0){status.textContent='Enter a whole number of zero or more.';return}
+ calorieLog[date]=Number(value);saveCalorieLog();
+ status.textContent='Saved for '+date+'. You can edit this entry any time.';
+});
+
+
+const pullupKey='corner-monthly-pullup-pr-v1';
+let pullupRecords={};
+try{const savedPullups=JSON.parse(localStorage.getItem(pullupKey)||'{}');if(savedPullups&&typeof savedPullups==='object'&&!Array.isArray(savedPullups))pullupRecords=savedPullups}catch(e){}
+const localMonth=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function savePullupRecords(){localStorage.setItem(pullupKey,JSON.stringify(pullupRecords));renderPullupGraph();renderPullupHistory()}
+function loadPullupForMonth(){
+ const month=document.getElementById('pullupMonth').value;
+ document.getElementById('pullupCount').value=Object.prototype.hasOwnProperty.call(pullupRecords,month)?pullupRecords[month]:'';
+ document.getElementById('pullupStatus').textContent=Object.prototype.hasOwnProperty.call(pullupRecords,month)?'A record is saved for this month. You can update it and save again.':'No record saved for this month yet.';
+}
+function monthLabel(month){
+ const [y,m]=month.split('-').map(Number);
+ return new Date(y,m-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'});
+}
+function renderPullupGraph(){
+ const box=document.getElementById('pullupChart');
+ const entries=Object.keys(pullupRecords).filter(m=>/^\d{4}-\d{2}$/.test(m)&&Number.isInteger(Number(pullupRecords[m]))&&Number(pullupRecords[m])>=0).sort();
+ if(!entries.length){box.innerHTML='<p class="chart-empty">Your graph will appear after you save your first monthly entry.</p>';return}
+ const values=entries.map(m=>Number(pullupRecords[m]));
+ const maxVal=Math.max(5,...values);
+ const top=Math.ceil(maxVal/5)*5;
+ const width=Math.max(320,entries.length*76+64),height=230,left=42,right=16,topPad=18,bottom=52;
+ const plotW=width-left-right,plotH=height-topPad-bottom;
+ const x=i=>left+(entries.length===1?plotW/2:i*plotW/(entries.length-1));
+ const y=v=>topPad+plotH-(v/top)*plotH;
+ let svg=`<div class="chart-wrap"><svg class="pullup-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Line graph of monthly pull-up personal records. ${entries.map((m,i)=>monthLabel(m)+': '+values[i]+' pull-ups').join('; ')}">`;
+ for(let tick=0;tick<=4;tick++){
+  const val=top*tick/4,yy=y(val);
+  svg+=`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#383b43" stroke-width="1"/>`;
+  svg+=`<text x="${left-8}" y="${yy+4}" fill="#a6a8ad" font-size="10" text-anchor="end">${Math.round(val)}</text>`;
+ }
+ const pts=entries.map((m,i)=>`${x(i)},${y(values[i])}`).join(' ');
+ if(entries.length>1)svg+=`<polyline points="${pts}" fill="none" stroke="#c9f36a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ entries.forEach((m,i)=>{
+  svg+=`<circle cx="${x(i)}" cy="${y(values[i])}" r="5" fill="#c9f36a" stroke="#17191e" stroke-width="2"/>`;
+  svg+=`<text x="${x(i)}" y="${y(values[i])-11}" fill="#f4f4f2" font-size="11" text-anchor="middle">${values[i]}</text>`;
+  svg+=`<text x="${x(i)}" y="${height-25}" fill="#a6a8ad" font-size="10" text-anchor="middle">${monthLabel(m).replace(/ \d{4}$/,'')}</text>`;
+  if(entries.length<=8)svg+=`<text x="${x(i)}" y="${height-11}" fill="#777b84" font-size="9" text-anchor="middle">${m.slice(0,4)}</text>`;
+ });
+ svg+='</svg></div>';
+ box.innerHTML=svg;
+}
+function renderPullupHistory(){
+ const box=document.getElementById('pullupHistory');box.innerHTML='';
+ const months=Object.keys(pullupRecords).filter(m=>/^\d{4}-\d{2}$/.test(m)).sort().reverse();
+ if(!months.length){box.innerHTML='<section class="card"><p class="chart-empty">No monthly records yet. Add your first one above.</p></section>';return}
+ months.forEach(month=>{
+  const row=document.createElement('div');row.className='pullup-row';
+  const label=document.createElement('span');label.className='pullup-month';label.textContent=monthLabel(month);
+  const value=document.createElement('span');value.className='pullup-reps';value.textContent=Number(pullupRecords[month])+' pull-ups';
+  row.append(label,value);box.append(row);
+ });
+}
+document.getElementById('pullupMonth').addEventListener('change',loadPullupForMonth);
+document.getElementById('savePullups').addEventListener('click',()=>{
+ const month=document.getElementById('pullupMonth').value;
+ const field=document.getElementById('pullupCount');
+ const value=field.value.trim();
+ const status=document.getElementById('pullupStatus');
+ if(!month){status.textContent='Choose a month first.';return}
+ if(value===''||!Number.isInteger(Number(value))||Number(value)<0||Number(value)>500){status.textContent='Enter a whole number from 0 to 500.';return}
+ pullupRecords[month]=Number(value);savePullupRecords();
+ status.textContent='Saved for '+monthLabel(month)+'. Your graph has been updated.';
+});
+
+render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
